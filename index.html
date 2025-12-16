@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>流行病科普小站</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__logo">🧬</span>
+        <span class="brand__text">流行病科普小站</span>
+      </a>
+      <nav class="nav">
+        <a class="nav__link is-active" href="index.html">首页</a>
+        <a class="nav__link" href="categories.html">分类与疾病</a>
+        <a class="nav__link" href="faq.html">FAQ</a>
+        <a class="nav__link" href="glossary.html">术语表</a>
+        <a class="nav__link" href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero__left">
+        <h1 class="hero__title">用清晰、可信、可操作的方式了解流行病</h1>
+        <p class="hero__subtitle">
+          本站按“流行病分类 → 疾病 → 特征与预防”组织内容，适合课程作业/科普展示。
+          所有建议以一般公共卫生原则为主，不能替代医生诊断。
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="categories.html">开始浏览分类</a>
+          <a class="btn" href="faq.html">先看常见问题</a>
+        </div>
+
+        <div class="notice">
+          <strong>健康提示：</strong>若出现持续高热、呼吸困难、意识改变、胸痛/抽搐、脱水等危险信号，请尽快就医或急诊。
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="card card--glass">
+          <div class="card__head">
+            <h2 class="card__title">快速搜索</h2>
+            <p class="card__desc">输入疾病名（例如：流感、登革热、肺结核）</p>
+          </div>
+          <div class="search">
+            <input id="globalSearch" class="input" placeholder="搜索疾病…" />
+            <div id="searchResults" class="search__results" aria-live="polite"></div>
+          </div>
+          <div class="muted small">
+            小技巧：也可以在“分类与疾病”页面筛选类别与传播途径。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>流行病分类概览</h2>
+        <p class="muted">点击卡片进入分类页，查看包含的疾病与详细说明。</p>
+      </div>
+
+      <div class="grid grid--4" id="categoryCards"></div>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>你会在疾病页看到什么？</h2>
+        <p class="muted">每种疾病使用统一模板，适合做“科普标准化页面”。</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <h3 class="h3">① 基本信息</h3>
+          <p class="muted">病原/传播途径、潜伏期、传染期、典型场景与高风险人群。</p>
+        </div>
+        <div class="card">
+          <h3 class="h3">② 识别与应对</h3>
+          <p class="muted">常见症状、危险信号、何时就医、居家处理与隔离要点（如适用）。</p>
+        </div>
+        <div class="card">
+          <h3 class="h3">③ 预防与误区</h3>
+          <p class="muted">疫苗/个人防护/环境治理，以及高频谣言的澄清与正确做法。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="muted">© 流行病科普小站 · 静态网站模板 · 仅用于学习科普</div>
+      <div class="muted small">建议使用 VSCode Live Server 运行以获得最佳体验。</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // 首页渲染分类卡片 + 全局搜索
+    renderCategoryCards(document.getElementById('categoryCards'));
+    bindGlobalSearch(
+      document.getElementById('globalSearch'),
+      document.getElementById('searchResults')
+    );
+  </script>
+</body>
+</html>

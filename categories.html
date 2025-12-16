@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>分类与疾病 - 流行病科普小站</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html"><span class="brand__logo">🧬</span><span class="brand__text">流行病科普小站</span></a>
+      <nav class="nav">
+        <a class="nav__link" href="index.html">首页</a>
+        <a class="nav__link is-active" href="categories.html">分类与疾病</a>
+        <a class="nav__link" href="faq.html">FAQ</a>
+        <a class="nav__link" href="glossary.html">术语表</a>
+        <a class="nav__link" href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <div class="section__head">
+        <h1 class="h1">分类与疾病</h1>
+        <p class="muted">先选分类，再在列表里挑疾病；也可以用筛选器快速定位。</p>
+      </div>
+
+      <div class="filters card">
+        <div class="filters__row">
+          <div class="field">
+            <label class="label">按分类</label>
+            <select id="filterCategory" class="input"></select>
+          </div>
+          <div class="field">
+            <label class="label">传播/风险类型</label>
+            <select id="filterMode" class="input"></select>
+          </div>
+          <div class="field">
+            <label class="label">搜索疾病名</label>
+            <input id="filterQuery" class="input" placeholder="例如：流感 / 结核 / 登革热" />
+          </div>
+        </div>
+        <div class="muted small">筛选器只影响下面的疾病列表，不会改变疾病详情的完整内容。</div>
+      </div>
+
+      <div class="grid grid--2 section" id="categorySections"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="muted">© 流行病科普小站</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    initCategoryPage({
+      elSections: document.getElementById('categorySections'),
+      elCategory: document.getElementById('filterCategory'),
+      elMode: document.getElementById('filterMode'),
+      elQuery: document.getElementById('filterQuery')
+    });
+  </script>
+</body>
+</html>

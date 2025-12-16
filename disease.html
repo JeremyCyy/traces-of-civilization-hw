@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>疾病详情 - 流行病科普小站</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html"><span class="brand__logo">🧬</span><span class="brand__text">流行病科普小站</span></a>
+      <nav class="nav">
+        <a class="nav__link" href="index.html">首页</a>
+        <a class="nav__link" href="categories.html">分类与疾病</a>
+        <a class="nav__link" href="faq.html">FAQ</a>
+        <a class="nav__link" href="glossary.html">术语表</a>
+        <a class="nav__link" href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <div id="diseaseHeader" class="disease-header"></div>
+
+      <div class="notice">
+        <strong>声明：</strong>本页面用于健康科普与学习，不能替代专业医疗建议。若症状严重或持续不缓解，请及时就医。
+      </div>
+
+      <div class="grid grid--2 section">
+        <div class="card" id="diseaseBasics"></div>
+        <div class="card" id="diseaseHowTo"></div>
+      </div>
+
+      <div class="grid grid--3 section">
+        <div class="card" id="diseasePrevention"></div>
+        <div class="card" id="diseaseAfterExposure"></div>
+        <div class="card" id="diseaseMyths"></div>
+      </div>
+
+      <div class="card section" id="diseaseMore"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="muted">© 流行病科普小站</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    renderDiseasePage({
+      elHeader: document.getElementById('diseaseHeader'),
+      elBasics: document.getElementById('diseaseBasics'),
+      elHowTo: document.getElementById('diseaseHowTo'),
+      elPrevention: document.getElementById('diseasePrevention'),
+      elAfterExposure: document.getElementById('diseaseAfterExposure'),
+      elMyths: document.getElementById('diseaseMyths'),
+      elMore: document.getElementById('diseaseMore'),
+    });
+  </script>
+</body>
+</html>
